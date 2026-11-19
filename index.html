@@ -364,7 +364,7 @@
                             <li>Pinia</li>
                         </ul>
                         <div class="flex space-x-2">
-                            <a href="https://master.dqaqcztng291a.amplifyapp.com/" target="_blank" class="bg-accent font-semibold rounded px-3 py-1 text-primary transition-colors hover:bg-accent/85">
+                            <a href="https://store.timurka.name/" target="_blank" class="bg-accent font-semibold rounded px-3 py-1 text-primary transition-colors hover:bg-accent/85">
                                 <i class="fa fa-arrow-up-right-from-square"></i>
                                 Demo
                             </a>
@@ -394,7 +394,7 @@
                             <li>Next-Auth</li>
                         </ul>
                         <div class="flex space-x-2">
-                            <a href="https://news-manager.vercel.app/" target="_blank" class="bg-accent font-semibold rounded px-3 py-1 text-primary transition-colors hover:bg-accent/85">
+                            <a href="https://blog.timurka.name/" target="_blank" class="bg-accent font-semibold rounded px-3 py-1 text-primary transition-colors hover:bg-accent/85">
                                 <i class="fa fa-arrow-up-right-from-square"></i>
                                 Demo
                             </a>
@@ -423,7 +423,7 @@
                             <li>Vite</li>
                         </ul>
                         <div class="flex space-x-2">
-                            <a href="https://gym-assistant-2e9f7.web.app/" target="_blank" class="bg-accent font-semibold rounded px-3 py-1 text-primary transition-colors hover:bg-accent/85">
+                            <a href="https://gym.timurka.name/" target="_blank" class="bg-accent font-semibold rounded px-3 py-1 text-primary transition-colors hover:bg-accent/85">
                                 <i class="fa fa-arrow-up-right-from-square"></i>
                                 Demo
                             </a>
@@ -489,6 +489,44 @@
                     </button>
                     <p id="btn-contact-message" class="hidden border rounded p-2 text-sm"></p>
                 </form>
+
+                <!-- Custom GA4 Tracking Script -->
+                <script>
+                    const form = document.getElementById('contact-form');
+                    let formStarted = false;
+
+                    // 1. Track when the user first interacts with any input inside the form
+                    form.addEventListener('focusin', function() {
+                        if (!formStarted) {
+                            gtag('event', 'form_start', {
+                                'form_id': 'contact-form',
+                                'form_name': 'Main Contact Form'
+                            });
+                            formStarted = true;
+                        }
+                    });
+
+                    // 2. Track when the user submits the form
+                    form.addEventListener('submit', function() {
+                        gtag('event', 'generate_lead', {
+                            'form_id': 'contact-form',
+                            'form_name': 'Main Contact Form'
+                        });
+                    });
+
+                    document.querySelectorAll('a[href^="http"]').forEach(function (link) {
+                        // Only track links pointing to a different hostname than your site
+                        if (link.hostname && link.hostname !== window.location.hostname) {
+                        link.addEventListener('click', function () {
+                            gtag('event', 'outbound_resource_click', {
+                                link_url: link.href,
+                                link_domain: link.hostname,
+                                link_text: link.textContent.trim()
+                            });
+                        });
+                        }
+                    });
+                </script>
 
                 <p class="font-light text-secondary mb-2">or by social networks:</p>
     
